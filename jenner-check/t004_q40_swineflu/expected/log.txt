@@ -1,0 +1,175 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock SFF data: swine flu cases by country and month */
+5          libname ch4 ".";
+NOTE: Libref CH4 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_7076ec4586e24ea5b86a4e8ffa72f252
+6          data ch4.sff;
+7            length Continent $13 Country $30;
+8            informat FirstCase FirstDeath mmddyy10.;
+9            format FirstCase FirstDeath mmddyy10.;
+10           input Continent & $13. Country & $30. Apr Aug FirstCase FirstDeath;
+11           datalines;
+20         ;
+21         run;
+
+NOTE: The data set CH4.SFF has 8 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+22
+23         /*
+24
+25         The World Health Organization (WHO) collected data in countries across the world regarding the
+26         outbreak of swine flu cases and deaths in 2009. The data in the SAS data set called SFF includes
+27         information on cases and deaths per country by month during the epidemic.
+28         a. Review the names, labels, and attributes of the variables in the SAS data set SFF. Record the
+29         name and length of the character variables as a comment in your program.
+30         b. Count the number of countries within each continent.
+31         c. Count the number of countries per continent that reported no cases during the first month of
+32         the outbreak (April) versus the number of countries per continent that had at least one case. Do
+33         the same for the last month of the outbreak (August).
+34         d. To find potential errors in the data, create a report for countries that reported a first death date,
+35         but reported no first case date. This output should include only the variables continent,
+36         country, first case date, last reported number of cases, and first death date.
+37         e. Add code that will organize the report from part d) so that the countries on the same continent
+38         are grouped together, and make sure that dates are presentable.
+39         */
+40         LIBNAME new ".";
+NOTE: Libref NEW refers to the same physical library as CH4.
+NOTE: Libref NEW was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_7076ec4586e24ea5b86a4e8ffa72f252
+41
+42         * Part A - Character Variables ;
+43         * Country (length 30), Continent (length 13) ;
+44         PROC CONTENTS data = new.sff varnum;
+45         RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46
+47         * Part B - Count the number of countries within each continent. ;
+48         PROC FREQ data = new.sff;
+49         	TABLES Continent;
+50         	TITLE "Frequency of Countries by Continent";
+51         RUN;
+NOTE: There were 8 observations read from the data set NEW.SFF.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52
+53         * Part C - Count the number of countries per continent that reported no ;
+54         * cases during the first month of outbreak (April) versus those that had at ;
+55         * least one outbreak.  Do the same for August ;
+56
+57         * No April outbreaks ;
+58         PROC FREQ data = ch4.sff;
+59         	TABLES Continent;
+60         	TITLE "Frequency of Countries with No Outbreaks in April by Continent";
+61         	WHERE Apr = .;
+62         RUN;
+NOTE: There were 7 observations read from the data set CH4.SFF.
+      WHERE Apr=.;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63
+64         * 1+ April outbreaks ;
+65         PROC FREQ data = ch4.sff;
+66         	TABLES Continent;
+67         	TITLE "Frequency of Countries with 1+ Outbreaks in April by Continent";
+68         	WHERE Apr > 0;
+69         RUN;
+NOTE: There were 1 observations read from the data set CH4.SFF.
+      WHERE Apr>0;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+70
+71         * No August outbreaks ;
+72         PROC FREQ data = ch4.sff;
+73         	TABLES Continent;
+74         	TITLE "Frequency of Countries with No Outbreaks in August by Continent";
+75         	WHERE Aug = .;
+76         RUN;
+NOTE: There were 3 observations read from the data set CH4.SFF.
+      WHERE Aug=.;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+77
+78         * 1+ August outbreaks ;
+79         PROC FREQ data = new.sff;
+80         	TABLES Continent;
+81         	TITLE "Frequency of Countries with 1+ Outbreaks in August by Continent";
+82         	WHERE Aug > 0;
+83         RUN;
+NOTE: There were 5 observations read from the data set NEW.SFF.
+      WHERE Aug>0;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84
+85         * Part D - Create a report of countries that reported a first death date but ;
+86         * did not a first case date.  Only include continent, country, first case date, ;
+87         * last reported number of cases, and first death date ;
+88         PROC PRINT data = ch4.sff;
+89         	VAR Continent Country FirstCase FirstDeath;
+90         	WHERE FirstCase = . AND FirstDeath <> .;
+91         	TITLE "Countries with FirstDeath Date and no First Case Date";
+92         	FORMAT FirstDeath MMDDYY10.;
+93         RUN;
+
+NOTE: There were 2 observations read from the data set CH4.SFF.
+      WHERE (FirstCase=.) and (FirstDeath not = .);
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+94
+95         * Part E - Same as part D but format dates and sort output by continent;
+96         PROC SORT data = new.sff out = sffsort;
+97         	BY Continent;
+98         RUN;
+NOTE: There were 8 observations read from the data set NEW.SFF.
+NOTE: The data set WORK.SFFSORT has 8 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+99
+100        PROC PRINT data = sffsort;
+101        	VAR Continent Country FirstCase FirstDeath;
+102        	WHERE FirstCase = . AND FirstDeath <> .;
+103        	TITLE "Countries with FirstDeath Date and no First Case Date";
+104        	FOOTNOTE "Sorted by Continent";
+105        	FORMAT FirstDeath MMDDYY10.;
+106        RUN;
+
+NOTE: There were 2 observations read from the data set WORK.SFFSORT.
+      WHERE (FirstCase=.) and (FirstDeath not = .);
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

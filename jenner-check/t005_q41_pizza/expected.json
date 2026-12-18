@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-18T17:27:54.917946Z",
+  "_captured_run_id": "r_801592fb587546a08398573563c235fe",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set CH4.PIZZARATINGS has 10 observations and 3 variables.",
+    "NOTE: There were 10 observations read from the data set CH4.PIZZARATINGS.",
+    "NOTE: There were 9 observations read from the data set NEW.PIZZARATINGS.",
+    "NOTE: The data set WORK.PIZZASORT has 9 observations and 3 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-18T17:27:50.061725Z",
+  "_captured_run_id": "r_42382b8a9323463bbf3f038c89136b28",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.DONATIONS has 6 observations and 8 variables.",
+    "NOTE: There were 6 observations read from the data set WORK.DONATIONS.",
+    "NOTE: The data set WORK.DONATIONS_FILL has 6 observations and 8 variables.",
+    "NOTE: There were 6 observations read from the data set WORK.DONATIONS_FILL."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

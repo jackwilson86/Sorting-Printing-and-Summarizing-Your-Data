@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_q40_swineflu",
+  "source_file": "chapter4_q40.sas",
+  "source_blob_sha": "bade4173f81976bd57c82470fedf37cde355e364",
+  "source_commit": "87341056f3c528aed4d5f1d8031f9f8e5bc99b43",
+  "notes": "Swine flu exercise: PROC CONTENTS/FREQ/PRINT/SORT; libname path pointed at the working directory and a mock SFF table built in the autoexec"
+}

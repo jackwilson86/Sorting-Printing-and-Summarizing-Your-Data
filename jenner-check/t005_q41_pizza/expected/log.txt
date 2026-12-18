@@ -1,0 +1,112 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock PIZZARATINGS data: respondent, topping, rating */
+5          libname ch4 ".";
+NOTE: Libref CH4 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_801592fb587546a08398573563c235fe
+6          data ch4.pizzaratings;
+7            length Topping $12;
+8            label Rating="Rating of topping preference";
+9            input ID Topping $ Rating;
+10           datalines;
+21         ;
+22         run;
+
+NOTE: The data set CH4.PIZZARATINGS has 10 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24         /**************************************************************************************
+25         A gourmet pizza restaurant is considering adding new toppings to its menu. Each month they survey
+26         ten customers to rate their preferences for three different toppings. The SAS data set called
+27         PIZZARATINGS contains data for respondent ID, topping type, and rating.
+28         a. Review the names, labels, and attributes of the variables in the SAS data set PIZZARATINGS.
+29         Record the label and variable type for Rating as a comment in your program.
+30         b. Create a format to be used on the Rating variable so that the data values are presented as n/a
+31         (missing values), never (1), might (2), at least once (3), occasionally (4), and often (5). Apply
+32         this format to a listing of the data set.
+33         c. For each topping type, count the number of nonmissing observations and calculate the average
+34         rating. Present the count as a whole number and the average to three decimal places.
+35         d. Repeat part c) using a different procedure.
+36
+37         ***************************************************************************************/
+38
+39         LIBNAME new ".";
+NOTE: Libref NEW refers to the same physical library as CH4.
+NOTE: Libref NEW was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_801592fb587546a08398573563c235fe
+40
+41         PROC CONTENTS data=new.pizzaratings varnum;
+42         RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         PROC FORMAT;
+45         	VALUE rating
+46         	.="N/A" 1="Never" 2="Might" 3="At least once" 4="Occasionally" 5="Often";
+47         RUN;
+NOTE: Format RATING has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+48
+49         PROC PRINT data=ch4.pizzaratings;
+50         	FORMAT Rating rating.;
+51         	TITLE "Pizza Topping Survey Data";
+52         RUN;
+
+NOTE: There were 10 observations read from the data set CH4.PIZZARATINGS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         PROC SORT data=new.pizzaratings out=pizzasort;
+55         	BY Topping;
+56         	WHERE Rating <> .;
+57         RUN;
+NOTE: There were 9 observations read from the data set NEW.PIZZARATINGS.
+      WHERE Rating not = .;
+NOTE: The data set WORK.PIZZASORT has 9 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+58
+59         PROC MEANS data=pizzasort maxdec=3;
+60         	BY Topping;
+61         	VAR Rating;
+62         	TITLE "Mean Pizza Topping Rating Using PROC MEANS";
+63         RUN;
+NOTE: There were 9 observations read from the data set WORK.PIZZASORT.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+64
+65         PROC TABULATE data=new.pizzaratings FORMAT=5.3;
+66         	CLASS Topping;
+67         	VAR Rating;
+68         	TABLE Topping, MEAN*Rating;
+69         	TITLE "Mean Pizza Topping Rating Using PROC TABULATE";
+70         RUN;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

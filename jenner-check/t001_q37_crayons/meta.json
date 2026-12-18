@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_q37_crayons",
+  "source_file": "chapter4_q37.sas",
+  "source_blob_sha": "20e3ed39ed7cba2d7b5460228522da3abb5173e6",
+  "source_commit": "87341056f3c528aed4d5f1d8031f9f8e5bc99b43",
+  "notes": "Crayon exercises: PROC PRINT/CONTENTS/FREQ/SORT with SORTSEQ=LINGUISTIC; libname path pointed at the working directory and a mock CRAYONS table built in the autoexec"
+}

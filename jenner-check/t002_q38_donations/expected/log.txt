@@ -1,0 +1,89 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock Donations.dat: fixed-column records, donor name and address appear on the first record of each donor only */
+5          data _null_;
+6            file "./Donations.dat";
+7            put '1001 Maria         Lopez         12 Harbor Way            Portland                           04101  0005003';
+8            put '1001                                                                                                0007506';
+9            put '1001                                                                                                0010012';
+10           put '1002 James         Chen          9 Pine Street            Brunswick                          04011  0002501';
+11           put '1002                                                                                                0002502';
+12           put '1003 Ana           Silva         77 Bay Road              Freeport                           04032  0020011';
+13         run;
+NOTE: Writing to file './Donations.dat' (/tmp/work/r_42382b8a9323463bbf3f038c89136b28/Donations.dat)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14
+15         /*****************************************************************************************
+16         The Coastal Humane Society is preparing their year-end donation receipts for each person who
+17         contributed money during the year. The raw data file Donations.dat contains variables to identify
+18         the donor ID, first and last name, and their address information as well as individual records for
+19         each amount and month donated.
+20         a. After examining the raw data file, read the file Donations.dat into SAS.
+21         b. Create a text file containing one report for each donor using the following example for
+22         variables, formats, text, and layout.
+23
+24         ******************************************************************************************/
+25
+26
+27         DATA donations;
+28         	INFILE "./Donations.dat" TRUNCOVER;
+29         	INPUT id 1-4 first $ 6-19 last $ 20-33 address $ 34-58 city $ 59-88 zip $ 94-98 amount 101-105 month 106-107 ;
+30         RUN;
+NOTE: Reading from file './Donations.dat' (Donations.dat)
+
+NOTE: 6 records were read from the infile './Donations.dat'.
+NOTE: The data set WORK.DONATIONS has 6 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31
+32         DATA donations_fill;
+33         	SET donations;
+34
+35         	RETAIN _first _last _address _city _zip;
+36         	IF NOT MISSING(first) THEN _first = first;
+37         	IF NOT MISSING(last) THEN _last = last;
+38         	IF NOT MISSING(address) THEN _address = address;
+39         	IF NOT MISSING(city) THEN _city = city;
+40         	IF NOT MISSING(zip) THEN _zip = zip;
+41
+42         	first = _first;
+43         	last = _last;
+44         	address = _address;
+45         	city = _city;
+46         	zip = _zip;
+47
+48         	DROP _:;
+49         RUN;
+
+NOTE: There were 6 observations read from the data set WORK.DONATIONS.
+NOTE: The data set WORK.DONATIONS_FILL has 6 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+50
+51         PROC MEANS data = donations_fill NOPRINT;
+52         	VAR amount ;
+53         	BY id first last address city zip month;
+54         	OUTPUT OUT = donations_summary
+55         				sum(amount)=;
+56         RUN;
+NOTE: There were 6 observations read from the data set WORK.DONATIONS_FILL.
+NOTE: The data set WORK.DONATIONS_SUMMARY has 6 observations and 10 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57

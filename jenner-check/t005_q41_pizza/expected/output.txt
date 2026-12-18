@@ -1,0 +1,103 @@
+                                                   The Jenner System               17:27 Friday, December 18, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        NEW.PIZZARATINGS       Observations          10
+                          Member Type          DATA                   Variables             3
+                          Engine               PARQUET                Indexes               0
+                          Created              12/18/2026 17:27:54    Observation Length    32
+                          Last Modified        12/18/2026 17:27:54    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                      Data Set Page Size  8192
+                                      Max Obs per Page    254
+                                      Filename            ././pizzaratings.parquet
+                                      Release Created     1.5.144
+                                      Host Created        LINUX
+                                      Inode Number        16548025
+                                      Access Permission   rw-r--r--
+                                      File Size (bytes)   2676
+
+
+                                               Variables in Creation Order
+
+                              #    Variable    Type    Len    Label
+
+                              1    Topping     Char     12
+                              2    Rating      Num       8    Rating of topping preference
+                              3    ID          Num       8
+
+                                               Pizza Topping Survey Data           17:27 Friday, December 18, 2026     2
+
+                                        Obs    Topping             Rating    ID
+
+                                          1    Artichoke    At least once     1
+                                          2    Artichoke     Occasionally     2
+                                          3    Artichoke              N/A     3
+                                          4    Pesto                Often     4
+                                          5    Pesto         Occasionally     5
+                                          6    Pesto                Might     6
+                                          7    Pear                 Never     7
+                                          8    Pear         At least once     8
+                                          9    Pear                 Might     9
+                                         10    Pear          Occasionally    10
+
+                                       Mean Pizza Topping Rating Using PROC MEANS                                      3
+                                                                                   17:27 Friday, December 18, 2026
+
+-------------------------------------------------- Topping=Artichoke ---------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                Analysis Variable : Rating Rating of topping preference
+
+                           N            Mean         Std Dev         Minimum         Maximum
+                           -----------------------------------------------------------------
+                           2           3.500           0.707           3.000           4.000
+                           -----------------------------------------------------------------
+
+
+----------------------------------------------------- Topping=Pear -----------------------------------------------------
+
+                                Analysis Variable : Rating Rating of topping preference
+
+                           N            Mean         Std Dev         Minimum         Maximum
+                           -----------------------------------------------------------------
+                           4           2.500           1.291           1.000           4.000
+                           -----------------------------------------------------------------
+
+
+---------------------------------------------------- Topping=Pesto -----------------------------------------------------
+
+                                Analysis Variable : Rating Rating of topping preference
+
+                           N            Mean         Std Dev         Minimum         Maximum
+                           -----------------------------------------------------------------
+                           3           3.667           1.528           2.000           5.000
+                           -----------------------------------------------------------------
+
+                                     Mean Pizza Topping Rating Using PROC TABULATE                                     4
+                                                                                   17:27 Friday, December 18, 2026
+
+                                       -----------------------------------------
+                                       |                            |   Mean   |
+                                       |                            |----------|
+                                       |                            |Rating of |
+                                       |                            | topping  |
+                                       |                            |preference|
+                                       |----------------------------+----------|
+                                       |Topping                     |          |
+                                       |----------------------------|          |
+                                       |Artichoke                   |     3.500|
+                                       |----------------------------+----------|
+                                       |Pear                        |     2.500|
+                                       |----------------------------+----------|
+                                       |Pesto                       |     3.667|
+                                       -----------------------------------------
+

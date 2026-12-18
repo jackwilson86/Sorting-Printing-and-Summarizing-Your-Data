@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_q38_donations",
+  "source_file": "chapter4_q38.sas",
+  "source_blob_sha": "ca51cd98c9ad6ff970f380e97288f50d3a696d1c",
+  "source_commit": "87341056f3c528aed4d5f1d8031f9f8e5bc99b43",
+  "notes": "Donations.dat read with fixed-column INPUT, fill-forward of donor details, PROC MEANS per donor/month; infile path pointed at a mock Donations.dat written by the autoexec"
+}

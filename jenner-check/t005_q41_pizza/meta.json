@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_q41_pizza",
+  "source_file": "chapter4_q41.sas",
+  "source_blob_sha": "dd94a02da7a54d7fe433d2444cffe9d5eb4b96be",
+  "source_commit": "87341056f3c528aed4d5f1d8031f9f8e5bc99b43",
+  "notes": "Pizza ratings: PROC FORMAT, PRINT, SORT, MEANS, TABULATE; libname path pointed at the working directory and a mock PIZZARATINGS table built in the autoexec"
+}

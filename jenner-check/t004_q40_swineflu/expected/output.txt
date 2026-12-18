@@ -1,0 +1,113 @@
+                                                   The Jenner System               17:27 Friday, December 18, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        NEW.SFF                Observations          8
+                          Member Type          DATA                   Variables             6
+                          Engine               PARQUET                Indexes               0
+                          Created              12/18/2026 17:27:52    Observation Length    80
+                          Last Modified        12/18/2026 17:27:52    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                          Data Set Page Size  8192
+                                          Max Obs per Page    101
+                                          Filename            ././sff.parquet
+                                          Release Created     1.5.144
+                                          Host Created        LINUX
+                                          Inode Number        16548025
+                                          Access Permission   rw-r--r--
+                                          File Size (bytes)   4958
+
+
+                                               Variables in Creation Order
+
+                                #    Variable      Type    Len    Format       Informat
+
+                                1    Continent     Char     13
+                                2    Country       Char     30
+                                3    FirstCase     Num       8    MMDDYY10.    MMDDYY10.
+                                4    FirstDeath    Num       8    MMDDYY10.    MMDDYY10.
+                                5    Apr           Num       8
+                                6    Aug           Num       8
+
+                                          Frequency of Countries by Continent      17:27 Friday, December 18, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                           Continent        Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           Africa                  1       12.50             1        12.50
+                           Asia                    2       25.00             3        37.50
+                           Europe                  2       25.00             5        62.50
+                           North America           2       25.00             7        87.50
+                           South America           1       12.50             8       100.00
+                             Frequency of Countries with No Outbreaks in April by Continent                            3
+                                                                                   17:27 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                           Continent        Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           Africa                  1       14.29             1        14.29
+                           Asia                    2       28.57             3        42.86
+                           Europe                  2       28.57             5        71.43
+                           North America           1       14.29             6        85.71
+                           South America           1       14.29             7       100.00
+                             Frequency of Countries with 1+ Outbreaks in April by Continent                            4
+                                                                                   17:27 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                           Continent        Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           North America           1      100.00             1       100.00
+                            Frequency of Countries with No Outbreaks in August by Continent                            5
+                                                                                   17:27 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             Continent    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             Africa              1       33.33             1        33.33
+                             Asia                1       33.33             2        66.67
+                             Europe              1       33.33             3       100.00
+                            Frequency of Countries with 1+ Outbreaks in August by Continent                            6
+                                                                                   17:27 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                           Continent        Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           Asia                    1       20.00             1        20.00
+                           Europe                  1       20.00             2        40.00
+                           North America           2       40.00             4        80.00
+                           South America           1       20.00             5       100.00
+                                 Countries with FirstDeath Date and no First Case Date                                 7
+                                                                                   17:27 Friday, December 18, 2026
+
+                                Obs    Continent    Country      FirstCase    FirstDeath
+
+                                 4      Europe      Germany              .    08/15/2009
+                                 6      Asia        Thailand             .    07/01/2009
+
+                                 Countries with FirstDeath Date and no First Case Date                                 8
+                                                                                   17:27 Friday, December 18, 2026
+
+                                Obs    Continent    Country      FirstCase    FirstDeath
+
+                                 3      Asia        Thailand             .    07/01/2009
+                                 5      Europe      Germany              .    08/15/2009
+
+
+                                                  Sorted by Continent

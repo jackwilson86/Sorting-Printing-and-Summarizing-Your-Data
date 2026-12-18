@@ -1,0 +1,110 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock CRAYONS data (the original lives in the author's local SAS library) */
+5          libname practice ".";
+NOTE: Libref PRACTICE was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_c1eadb1314d146adb96d050e91979ca8
+6          data practice.crayons;
+7            length Color $26 Hex $8 RGB $15;
+8            label Number="Crayon number" Color="Crayon name" Hex="HEX  triplet" RGB="RGB  codes"
+9                  Pack="Pack added" Issued="Year issued" Retired="Year retired";
+10           input Number Color & $26. Hex $ RGB & $15. Pack Issued Retired;
+11           datalines;
+26         ;
+27         run;
+
+NOTE: The data set PRACTICE.CRAYONS has 14 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28
+29         /****************************************************************************************
+30
+31         The SAS data set named CRAYONS contains information on standard Crayola crayon colors. The
+32         variables in this file are crayon number, color name, hexadecimal code, RGB triplet, pack added,
+33         year issued, and year retired.
+34         a. In a comment in your code, describe two different ways that you could view the variable
+35         attributes in this SAS data set.
+36         b. Using one of the methods described in part a), review the names, labels, and attributes of the
+37         variables in the SAS data set CRAYONS. Record the label and length for the variable Color as a
+38         comment in your program.
+39         c. Calculate the number of colors issued per year. Add a comment to your code stating in which
+40         year the largest number of colors were issued.
+41         d. Sorting the crayons by color using their names would be ineffective due to the uniqueness of
+42         the names, but the information found in the RGB triplets can be used instead. Sort the crayon
+43         data by RGB triplet.
+44         e. Print the sorted data showing only columns for the variables color name and RGB triplet.
+45
+46         *****************************************************************************************/
+47
+48
+49
+50         libname practice ".";
+NOTE: Libref PRACTICE was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_c1eadb1314d146adb96d050e91979ca8
+51
+52         proc print data=practice.crayons;
+53         run;
+
+NOTE: There were 14 observations read from the data set PRACTICE.CRAYONS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54
+55         proc contents data=practice.crayons varnum;
+56         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58         /*
+59         Variable	Type	Len	Label
+60         1	Number	Num	     8	Crayon number
+61         2	Color	Char	 26	Crayon name
+62         3	Hex	    Char	 8	HEX  triplet
+63         4	RGB	    Char	 15	RGB  codes
+64         5	Pack	Num		 8	Pack added
+65         6	Issued	Num		 8	Year issued
+66         7	Retired	Num		 8	Year retired */
+67         proc freq data=practice.crayons;
+68         	table Issued;
+69         run;
+NOTE: There were 14 observations read from the data set PRACTICE.CRAYONS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+70
+71         PROC SORT data=practice.crayons out=crayons_sort
+72         		SORTSEQ=LINGUISTIC (NUMERIC_COLLATION=ON);
+73         	BY RGB;
+74         RUN;
+NOTE: There were 14 observations read from the data set PRACTICE.CRAYONS.
+NOTE: The data set WORK.CRAYONS_SORT has 14 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75
+76         PROC PRINT data = crayons_sort NOOBS;
+77         	VAR Color RGB;
+78         RUN;
+
+NOTE: There were 14 observations read from the data set WORK.CRAYONS_SORT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
